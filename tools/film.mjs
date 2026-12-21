@@ -16,9 +16,9 @@ process.chdir(root)
 const gate=String.raw`F:\snow-run\GO.txt`
 const allowed=()=>fs.statSync(gate,{throwIfNoEntry:false})?.isFile()
 const fps=60,samples=RATE/fps
-// Open on the tundra, then follow the same drive from the forest to the porch.
+// Start on the sled in the spruce. Keep every exterior angle behind the rider.
 const cuts=[
- ['hero',22,26.5],['chase',0,8],['handle',9,15],['chase',16,21],
+ ['handle',0,6],['chase',6,12.5],['handle',12.5,18.5],['chase',18.5,23.5],
  ['handle',34,41],['lake',42,50],['handle',51,56],
  ['chase',58,66.75],['cabin',66.75,70.5]
 ]

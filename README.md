@@ -42,7 +42,7 @@ The visual review reached its five-round limit with three major issues. The dogs
 
 The renderer requires `F:\snow-run\GO.txt`. After building, `npm run film -- --check` validates the bot and edit timeline without rendering. `npm run film -- --wait` checks the gate every two minutes. `npm run film` checks once and exits if the file is absent.
 
-The 56-second edit opens on the team running beneath the aurora and cuts back to the forest start. It follows a deterministic clean drive with chase, handlebar, lake and cabin views. The renderer draws at 3840 × 2160, downsamples to 1920 × 1080 and targets 60 FPS, H.264 at 45 Mbps and AAC sound. After verification the MP4 goes in `media/`, outside the static build and Git history.
+The 56-second edit opens with six seconds on the handlebar camera, looking over the basket at the team running through spruce beneath the aurora. The chase, lake and cabin cameras stay behind the musher. The renderer draws at 3840 × 2160, downsamples to 1920 × 1080 and targets 60 FPS, H.264 at 45 Mbps and AAC sound. After verification the MP4 goes in `media/`, outside the static build and Git history.
 
 ## Credits
 

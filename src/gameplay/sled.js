@@ -165,5 +165,6 @@ export function sled(scene){
   ride.position.set(k*1.82*u,u*.37+1.04*Math.sin(Math.PI*u),u*1.09)
   ride.visible=!handle||!!s.crash
   lean(s,s.steer,handle)
+  return craft
  }
 }

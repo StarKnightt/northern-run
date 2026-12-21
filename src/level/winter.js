@@ -100,7 +100,8 @@ export function winter(scene){
  moon.shadow.mapSize.set(2048,2048)
  Object.assign(moon.shadow.camera,{left:-15,right:15,top:15,bottom:-15,near:2,far:99})
  moon.shadow.normalBias=.012;moon.shadow.bias=-.00009;moon.shadow.radius=2
- const fill=new T.HemisphereLight(0x6785d2,0x364770,.6)
+ // Cool skylight and snow bounce keep the shaded side of the team readable.
+ const fill=new T.HemisphereLight(0x91afea,0x849bc6,1.28)
  const head=new T.SpotLight(0xfff4d8,126,31,1.24,.998,1.56)
  const rim=new T.DirectionalLight(0x9bc7ff,.62)
  rim.position.set(7,3,-6)
