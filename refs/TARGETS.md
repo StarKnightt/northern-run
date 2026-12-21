@@ -1,0 +1,10 @@
+# Aurora-lit winter night
+
+The Kenai cabin and the Lapland photos set the exposure. Sun below the horizon. Cold key from high left, roughly 32 degrees, #9bbfff at 1.1. Sky fill #799fdc over #364770 at 0.8. Blue haze #344d6e, exponential density 0.008 per metre. ACES exposure 0.9. Deep indigo snow shadows, mint green light with rose hems, amber window light. The signature is a folded luminous edge stretching into diffuse columns and breaking up on the ice. Avoid evenly spaced sine waves, uniform greens or daylight snow.
+
+- Hero. Karen Ramstead team photos show a column that fans out a little at the front. Faces have pale eyebrows, dark eye rims, a dark cap, a pointed but substantial muzzle and wet nose. White underjaw and open mouths. Shoulder about 60 cm up. The harness is much narrower than the chest.
+- Motion. Montana shows a neck reaching almost level with the back. Forefeet can travel together but one is a little ahead. Lower legs taper down to distinct paws. Upper thighs disappear into the flanks. See GAIT.md.
+- Chase. Quebec shows knees bent, body pitched forward, hands at waist height. Sled nose curls up. Heidi Sutter photo shows a packed path about twice team width and an uneven stand of tall thin spruce, blue and indistinct in the distance. Snow sits in lobes on top of boughs, with needles hanging below.
+- Handlebar. A thin dark line to each rump, light visible between dogs, close wheel pair below mid-frame and two narrow grooves in a much broader snowfield. Rails frame the bottom corners.
+- Lake. Eielson shows a light band with several overlapping folds. Martincco shows distinct vertical rays that weaken with altitude and a nearly black tree line. Abiskojåkka has diffuse patches too. Baikal cracks are pale angular fans of multiple widths over deep blue transparent ice, with frost hiding parts.
+- Cabin. Kenai roof silhouette almost merges into spruce. The two windows are small, several stops brighter than the blue snow. Warm reflections under the porch roof. Valley Forge shows overlapping log ends, irregular courses and a deep roof overhang.

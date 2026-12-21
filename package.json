@@ -1,0 +1,21 @@
+{
+  "name": "northern-run",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test",
+    "check": "node tools/check.mjs",
+    "film": "node tools/film.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1",
+    "vite": "8.4.0",
+    "@ffmpeg-installer/ffmpeg": "1.1.0"
+  }
+}

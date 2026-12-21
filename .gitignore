@@ -1,0 +1,8 @@
+﻿node_modules/
+dist/
+.world-check/
+media/*.mp4
+media/*.webm
+run-*.ps1
+GO.txt
+_old-snowboard/
