@@ -33,3 +33,36 @@ The bot drove 548 m in 66.85 s without a fall. Chromium used the RTX 4060. Six s
 7. Striped aurora with a scalloped outline.
 
 Also vary the cabin, ice, lamp and line tension. Next pass addresses all seven. HUD, sound, verification and gated capture still pending.
+
+## Round 2
+
+Saved the same six views and 12-frame gait strip in checks/round-2/. Improved color and light, added contact shadows, varied the snow cover and spruces, smoothed joints and changed timing, harness and jaw. The independent critic found 5 MAJOR issues remaining.
+
+1. Visible neck, shoulder, hip and jaw joins and overlapping silhouettes.
+2. Straight reach, angular hock and crowded recovery.
+3. Speckled backlighting and harness clipping.
+4. Rigid coat, beaded fur trim and barrel-like bag.
+5. Repeated branch cards and flat bands of snow.
+
+Next change the construction of these parts. Ice depth, lamp falloff, cabin wear and trace variation also need attention.
+
+## Round 3
+
+Three rounds completed. In checks/round-3/ the continuous dog torso, softer coat shader, dynamic harness and 3D foreground branches brought the count to 4 MAJOR issues.
+
+1. Overlapping dogs, hard neck transition and rigid mouths.
+2. Wide shoulder, square hock, loose paws and crowded gathering.
+3. Cylindrical jacket, hood and bag detail.
+4. Corrugated snow on close spruce.
+
+Improve the joints, texture and silhouettes, then rerun the six fixed cameras. Two critique rounds remain. The synth is in src/systems/sound.js.
+
+## Round 4
+
+checks/round-4/ contains the six views and gait strip. A continuous surface now includes the head and feet. The lead pair are visibly separated and the trees, parka, cargo, traces and windows have been rebuilt. The critic reported 3 MAJOR issues.
+
+1. Eye and muzzle shape, neck, tapered tail and uniform coat texture.
+2. Rectangular notch at the thigh, angular hock, club paws, compressed recovery and similar lead poses.
+3. Musher stance, rounded joints, smooth fabric and plastic cargo hardware.
+
+Minor issues remain in nearby foliage, lake cracks and tracks, auroral rays and window variation. One round remains. Keyboard simulation completed in 87.67 seconds. Opening trail assistance increased the time before a hands-off fall from 1.37 seconds to 8.15 seconds. Dev build runs and the film has not been rendered.

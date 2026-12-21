@@ -15,7 +15,7 @@ export function lodge(scene){
   const y=i*.224+.08,w=3.54-Math.max(0,i-13)*.345
   for(const k of [-1,1]){
    const a=0x644330+[0,0x100700,0x160f03,0x0a0302][i%4]
-   pole(g,a,[-w,y,k*2.92],[w,y,k*2.92],.135,.132,12)
+   pole(g,a,[-w,y,k*2.92],[w,y,k*2.92],.133+.016*r(),.131+.01*r(),12)
    if(i<14)pole(g,a,[k*3.12,y,-3.22],[k*3.12,y,3.25],.135,.135,12)
   }
  }
@@ -24,10 +24,13 @@ export function lodge(scene){
   roof.rotation.z=-k*.58
   box(roof,0x42291a,0,0,0,4.86,.21,8.55)
   box(roof,snow,0,.212,0,4.86,.26,8.59)
-  for(let i=0;i<38;i++)oval(roof,snow,r()*4.8-2.4,.195,4.218,.18+r()*.27,.12+r()*.065,.129)
+  for(let i=0;i<38;i++)oval(roof,snow,r()*4.8-2.4,.195,4.218,.18+r()*.27,.12+r()*.118,.151)
   for(let j=0;j<9;j++)pole(roof,0x553221,[-2.39,-.16,j-3.66],[2.39,-.16,j-3.66],.085)
   bake(roof)
   const x=k*1.86
+  for(let j=0;j<6;j++){
+   box(g,0x603124,x+k*(.565-.041*j),1.864,3.259,.043,1.25,.036)
+  }
   pole(g,wood,[2.95*k,.06,4.19],[k*2.95,3.35,4.19],.126)
   pole(g,wood,[k*3,2.4,4.19],[k*2,3.91,4.19],.084)
   for(let i=0;i<10;i++)pole(g,wood,[k*(.95+i*.213),.37,4.21],[k*(.95+i*.213),1.15,4.21],.029)
@@ -35,7 +38,7 @@ export function lodge(scene){
   box(g,snow,x,1.24,4.21,2.28,.065,.17)
   box(g,wood,x,1.83,3.12,1.45,1.45,.18)
   for(let j=0;j<3;j++)for(let h=0;h<2;h++){
-   const m=new T.MeshBasicMaterial({color:new T.Color(4+r()*3,.64+r()*.36,.075),toneMapped:true})
+   const m=new T.MeshBasicMaterial({color:new T.Color(2+r()*4,.42+r()*.64,.036+r()*.069),toneMapped:true})
    box(g,m,x+(j-1)*.438,1.82+(h-.5)*.664,3.23,.387,.594,.02)
   }
   box(g,snow,x,1.085,3.27,1.55,.08,.23)
@@ -54,7 +57,7 @@ export function lodge(scene){
  box(g,snow,2.28,5.94,-.84,.87,.16,.88)
  for(let j=0;j<44;j++){
   const x=3.9+r()*3,z=1+r()*2.9
-  pole(g,wood,[x,.13,z],[x,.13+r()*.62,z+.64],.126)
+  pole(g,wood,[x,.13,z],[x,.13+r()*.08,z+.64],.126)
  }
  bake(g)
  const smoke=Array.from({length:18},()=>glow(g,0xbaceff,0,0,0,1,.1))

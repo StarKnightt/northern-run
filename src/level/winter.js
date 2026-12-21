@@ -62,18 +62,19 @@ vec3 polar(vec3 ray){
  // Ripple the footprint of each sheet and integrate the luminous rays above it.
  for(int i=0;i<3;i++){
   float k=float(i);
-  vec2 a=dir*(2.2+.48*k)+vec2(8.*k,t*.23);
+  vec2 a=normalize(dir+vec2(.34*h+.08*sin(3.*h+t),.12*h))*(1.93+.39*k)+vec2(8.*k,t*.23);
+  float loop=sin(3.6*a.x+.24*t+1.85*sin(a.x*1.9-k+t*.12));
   float warp=f(a*1.8+2.6*f(a*1.3+t*.25));
-  float floorH=.22+.151*k+.17*sin(3.75*dir.x+.37*t+k*3.55)+.22*(warp-.46);
+  float floorH=.172+.129*k+.129*sin(3.35*dir.x+.37*t+k*3.55)+.13*(warp-.46)+.069*loop;
   float beam=f(a*55.+warp*3.8+vec2(.8*t,.3*t));
-  float curtain=.02+1.23*smoothstep(.345,.76,f(a*1.37+.32*t));
+  float curtain=.045+1.17*smoothstep(.28,.8,f(a*1.1+.32*t));
   float height=h-floorH;
-  float v=height/(.069+.18*warp);
+  float v=height/(.10+.175*warp);
   float core=exp(-max(v,0.)*1.88)*smoothstep(-.065,.033,height);
   float veil=exp(-abs(v)*1.4);
-  float strands=.30+.95*beam*beam+.11*nn(a*173.+t);
+  float strands=.36+.61*beam*beam+.025*nn(a*173.+t);
   vec3 light=mix(vec3(.06,1.,.41),vec3(.023,.42,.33),smoothstep(.035,.245,height));
-  glow+=curtain*(light*(.49*core*strands+.052*veil)+vec3(.86,.029,.295)*exp(-abs(height+.028)*83.)*(.081+.29*beam)+vec3(.071,.009,.068)*exp(-abs(height-.24)*5.));
+  glow+=curtain*(light*(.54*core*strands+.072*veil)+vec3(.86,.029,.295)*exp(-abs(height+.028)*83.)*(.046+.16*beam)+vec3(.071,.009,.068)*exp(-abs(height-.24)*5.));
  }
  return sky+glow*smoothstep(.022,.145,h)*(1.-smoothstep(.65,1.,h));
 }
@@ -94,13 +95,13 @@ export function winter(scene){
  }))
  sky.renderOrder=5
  scene.add(sky)
- const moon=new T.DirectionalLight(0x90aeec,.75)
+ const moon=new T.DirectionalLight(0xb1c9ff,.96)
  moon.castShadow=true
  moon.shadow.mapSize.set(2048,2048)
  Object.assign(moon.shadow.camera,{left:-15,right:15,top:15,bottom:-15,near:2,far:99})
  moon.shadow.normalBias=.012;moon.shadow.bias=-.00009;moon.shadow.radius=2
  const fill=new T.HemisphereLight(0x6785d2,0x364770,.6)
- const head=new T.SpotLight(0xfff4d8,126,31,.92,.96,1.78)
+ const head=new T.SpotLight(0xfff4d8,126,31,1.24,.998,1.56)
  const rim=new T.DirectionalLight(0x9bc7ff,.62)
  rim.position.set(7,3,-6)
  scene.add(moon,moon.target,fill,head,head.target,rim)
@@ -121,15 +122,16 @@ export function winter(scene){
    float powder=f(uvw*.14)+.32*wind;
    float lake=R.y*smoothstep(.46,.66,1.22-powder+track*.14);
    float fissure=texture2D(fracture,uvw*.041+wind*.003).a;
-   float density=.78+wind*.22+(grit.x+grit.y+fine-1.5)*.29-.15*track-.25*ski;
+   fissure+=.34*texture2D(fracture,uvw*.027+wind*.0035,1.7).a+texture2D(fracture,uvw*.058+wind*.0025,1.).a*.37;
+   float density=.78+wind*.22+(grit.x+grit.y+fine-1.5)*.29-.15*track-.18*ski;
    density+=track*(texture2D(grain,uvw*vec2(.045,.006)).r-.5)*.25;
    diffuseColor.rgb*=mix(vec3(.78,.855,1.)*density,vec3(.058,.15,.235)+fissure*.44,lake);
   `).replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
-   normal=normalize(normal+vec3(grit.xy-.5,0.)*(.12-.064*lake));`).replace('#include <opaque_fragment>',`
+   normal=normalize(normal+vec3(grit.xy-.5,0.)*(.12-.032*lake));`).replace('#include <opaque_fragment>',`
    if(lake>.005){
     vec3 eye=normalize(W-cameraPosition);
     vec3 ray=reflect(eye,normalize(vec3((wind-.5)*.043,1.,(fine-.5)*.014)));
-    outgoingLight+=lake*(vec3(.007,.024,.041)+polar(ray)*(.13+.41*pow(1.-abs(eye.y),4.))+.073*fissure);
+    outgoingLight+=lake*(vec3(.007,.024,.041)+polar(ray)*(.135+.38*pow(1.-abs(eye.y),4.))+.073*fissure);
    }
    outgoingLight+=vec3(.002,.005,.007)*wind*(.8+.2*sin(winterTime*.25+W.x*.11));
    #include <opaque_fragment>`)
@@ -158,7 +160,7 @@ export function winter(scene){
   moon.target.position.set(x,y,-d-5);moon.position.copy(moon.target.position).add(new T.Vector3(-27,26,21))
   const lead=s.at(7.5)
   head.position.set(x,y+1.68,-d-.19);head.target.position.set(lead.x,base(lead.d)+.21,-lead.d-1)
-  head.intensity=64*(s.crash?.23:1)
+  head.intensity=32*(s.crash?.23:1)
   uniforms.winterTime.value=s.clock
  }
 }

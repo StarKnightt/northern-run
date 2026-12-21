@@ -11,6 +11,7 @@ export class Run{
  }
  place(d){
   this.d=d
+  this.spawn=d
   this.offset=this.steer=this.v=this.stress=this.crash=0
   this.speed=CRUISE
   this.distance=d
@@ -44,7 +45,9 @@ export class Run{
   const d=this.d+LEAD, slip=ice(d)
   // The lead pair tends to follow the trail. Steer overrides that tendency.
   const desired=this.steer*4.35+clamp((center(d+1.4)-this.leadX)*.39,-1.65,1.65)
-  this.v=lerp(this.v,desired,1-Math.exp(-(6-2*slip)*dt))
+  const guide=clamp((32-this.d+this.spawn)/12,0,1)*(1-.85*Math.abs(this.steer))
+  const lead=slope(d+.8)*this.speed-.86*this.offset
+  this.v=lerp(this.v,lerp(desired,clamp(lead,-5.6,5.6),guide),1-Math.exp(-(6-2*slip)*dt))
   const rate=Math.sqrt(Math.max(1,this.speed**2-this.v**2))
   this.d+=rate*dt
   this.leadX+=this.v*dt
@@ -55,7 +58,7 @@ export class Run{
   else this.trail[0]=p
   const edge=Math.abs(this.offset)
   const stress=Math.abs(this.steer)*(this.speed/MAX_SPEED)**2*(1+.14*slip)
-  this.stress=clamp(this.stress+dt*(stress>.89?(stress-.84)*7:-1.45),0,1)
+  this.stress=clamp(this.stress+dt*(stress>.89?(stress-.84)*5.25:-1.45),0,1)
   const sled=this.at(0)
   const hit=hazards.some(t=>(Math.abs(t.d-sled.d)<.86&&Math.abs(t.x-sled.x)<.68)||(Math.abs(p.d-t.d)<.6&&Math.abs(t.x-p.x)<.9))
   if(hit||this.stress>=1||edge>5.4){

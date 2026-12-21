@@ -1,3 +1,5 @@
+import {audio} from '../systems/sound.js'
+import {hud} from '../ui/Hud.js'
 import * as T from 'three'
 import {installWorldTaste} from './world-taste-hook.js'
 import {run as s} from './GameState.js'
@@ -46,6 +48,8 @@ export class Game{
   addEventListener('blur',()=>this.keys.clear())
   window.northern=this
   this.state=s
+  this.hud=hud(this,query.get('hud')!=='0')
+  this.sound=manual?()=>{}:audio(s)
   installWorldTaste({cameras:SHOTS,setView:(d,name)=>this.shot(name),setTimeScale:r=>this.rate=r})
   let then,acc=0
   this.draw()
@@ -56,6 +60,7 @@ export class Game{
   })
  }
  action(key){
+  this.sound(key)
   if(key==='KeyC')this.mode=this.mode==='handle'?'chase':'handle'
   if(key==='KeyR'){s.reset();this.bot=false;this.mode='chase'}
  }
@@ -97,6 +102,7 @@ export class Game{
   cam.updateProjectionMatrix()
  }
  draw(){
+  this.hud()
   this.pose()
   this.updateWorld(s,this.camera)
   this.forest(s,this.camera)
