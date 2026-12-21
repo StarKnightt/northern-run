@@ -1,4 +1,4 @@
-![A team of six huskies crossing the tundra under the aurora](checks/round-5/hero.jpg)
+![A team of six huskies running ahead of the sled under the aurora](docs/hero.jpg)
 
 # Northern Run
 
