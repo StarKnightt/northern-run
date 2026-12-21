@@ -10,7 +10,7 @@ import {pack} from '../gameplay/dogs.js'
 import {sled} from '../gameplay/sled.js'
 import {powder} from '../level/powder.js'
 import {winter} from '../level/winter.js'
-import {base,center} from '../level/trail.js'
+import {base,center,ground} from '../level/trail.js'
 import {lerp,clamp} from './math.js'
 
 const query=new URLSearchParams(location.search)
@@ -82,7 +82,7 @@ export class Game{
    look(p.x+2.09*Math.cos(s.angle(7.4)),base(p.d)+.39,p.d+2.09*Math.sin(s.angle(7.4)),p.x,base(p.d)+.43,p.d)
    fov=42
   }else if(this.mode==='hero'){
-   look(lead.x+4.7,y+.67,d+11.4,lerp(lead.x,x,.34),y+1.43,d+5.3)
+   look(lead.x+4.7,Math.max(y+.67,ground(lead.x+4.7,d+11.4)+.42),d+11.4,lerp(lead.x,x,.34),y+1.43,d+5.3)
    fov=41
   }else if(this.mode==='handle'&&!fall){
    const p=s.at(.05)
@@ -94,7 +94,9 @@ export class Game{
    look(x+4.1,y+1.75,d-3.9,-.2,1.83,550);fov=46
   }else{
    const ang=clamp(a,-.53,.53)
-   look(x+5.72*Math.sin(ang)+1.35,y+3.16,d-5.72*Math.cos(ang),lead.x,base(lead.d)+.77,d+7.6)
+   const behind=d-5.72*Math.cos(ang),road=center(behind)
+   const cx=clamp(x+5.72*Math.sin(ang)+1.35,road-1.56,road+1.56)
+   look(cx,y+3.16,behind,lerp(lead.x,x,.17),base(lead.d)+.77,d+7.6)
    roll=.023*s.steer
   }
   cam.rotateZ(roll)
@@ -107,7 +109,7 @@ export class Game{
   this.updateWorld(s,this.camera)
   this.forest(s,this.camera)
   this.lodge(s)
-  this.sled(s)
+  this.sled(s,this.mode==='handle')
   const dogs=this.pack(s)
   this.effects(s,dogs)
   this.renderer.render(this.scene,this.camera)

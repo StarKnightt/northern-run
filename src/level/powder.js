@@ -92,7 +92,7 @@ export function powder(scene){
    for(let i=0;i<400;i++){
     const [a,b,c,r,q]=array.subarray(j*5,j*5+5)
     const age=Math.max(0,s.crash-.22*a)
-    add(x+age*(b*5-2.5+s.side),base(d)+age*c*2.21,-d+(r-.5)*4*age,q*.55+age,.27*Math.max(0,1-age*.69))
+    add(x+age*(b*5-2.5+s.side),base(d)+age*c*2.21,-d+(r-.5)*4*age,q*.41+age*.73,.029*Math.max(0,1-age*.77))
    }
   }
   geo.setDrawRange(0,j);pos.needsUpdate=true;dim.needsUpdate=true

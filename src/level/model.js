@@ -36,7 +36,20 @@ export function bake(g){
   geo.setAttribute('color',new T.BufferAttribute(colors,3));all.push(geo)
   g.remove(m)
  }
- if(all.length)part(g,mergeGeometries(all),new T.MeshStandardMaterial({vertexColors:true,roughness:.92}))
+ if(all.length){
+  const cloth=new T.MeshStandardMaterial({vertexColors:true,roughness:.92})
+  cloth.onBeforeCompile=shader=>{
+   shader.vertexShader='varying vec3 localPt;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n localPt=position;')
+   shader.fragmentShader='varying vec3 localPt;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+    vec3 thread=fract(floor(localPt*vec3(496.,512.,407.))*.1021);
+    thread+=dot(thread,thread.yxz+33.33);
+    float cloth=fract((thread.x+thread.y)*thread.z);
+    float weave=sin(localPt.z*404.+3.4*sin(65.*localPt.y)+localPt.x*15.);
+    diffuseColor.rgb*=.94+.26*(cloth-.5)+weave*.035;
+   `)
+  }
+  part(g,mergeGeometries(all),cloth)
+ }
 }
 export function mistTexture(){
  const c=document.createElement('canvas');c.width=c.height=128

@@ -1,10 +1,9 @@
-import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import * as T from 'three'
 import {group,part,pole,oval,box,pipe,bake,glow} from '../level/model.js'
 import {TAU,mulberry32,smoothstep} from '../core/math.js'
 import {base,ground} from '../level/trail.js'
 
-const ash=0x986335,oak=0x70452b,rubber=0x23232a,red=0xcb4329,navy=0x1b2638
+const ash=0x855323,oak=0x70452b,rubber=0x23232a,red=0xcb4329,navy=0x1b2638
 function basket(sled){
  const p=group(sled)
  for(let i=-3;i<=3;i++)box(p,ash,i*.084,.185,-.88,.076,.029,1.58)
@@ -24,14 +23,17 @@ function basket(sled){
   for(let j=0;j<3;j++)pipe(p,j===2?oak:ash,[[x,.28+.15*j,0],[x,.29+.15*j,-.9],[x,.34+.141*j,-1.48],[x,.43,-1.985]],.014+j*.003)
   pole(p,ash,[x,.97,-.075],[x,.18,-.94],.018)
   if(k===1){
-   const load=box(p,0x64332a,0,.421,-.867,.562,.438,1.179)
+   const load=box(p,0x522717,0,.421,-.867,.562,.438,1.179)
    load.geometry.dispose()
-   load.geometry=new RoundedBoxGeometry(.566,.434,1.23,15,.117)
+   load.geometry=new T.BoxGeometry(.566,.434,1.23,42,30,74)
    const pos=load.geometry.attributes.position
    for(let i=0;i<pos.count;i++){
-    const x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i)
-    const folds=.011*Math.sin(42*z+31*x)*Math.sin(33*x+15*z)+.01*Math.cos(z*21+x*3)
-    pos.setY(i,y+folds-.023*Math.cos((x+.07)*10)*Math.cos(z*6))
+    const v=new T.Vector3().fromBufferAttribute(pos,i)
+    const core=v.clone().clamp(new T.Vector3(-.151,-.085,-.482),new T.Vector3(.151,.085,.482))
+    const {x,y,z}=v.sub(core).setLength(.132).add(core)
+    pos.setXYZ(i,x,y,z)
+    const folds=.004*Math.sin(64*z+31*x)*Math.sin(45*x+18*z)+.005*Math.cos(z*31+x*13)
+    pos.setY(i,y+folds-.021*Math.cos((x+.07)*10)*Math.cos(z*7)-.009*Math.sin(z*16))
    }
    load.geometry.computeVertexNormals()
    for(let i=-1;i<=1;i+=2){
@@ -39,18 +41,19 @@ function basket(sled){
    }
    pipe(p,0x352e32,[[0,.47,-.223],[0,.657,-.382],[0,.658,-.848],[0,.658,-1.306],[0,.523,-1.5]],.011)
    for(const z of [-.46,-.84,-1.22]){
-    box(p,0x473c35,0,.683,z,.073,.026,.068)
-    box(p,0xba9063,0,.696,z,.052,.011,.049)
+    box(p,0x473c35,0,.677,z,.073,.026,.068)
+    box(p,0x675331,0,.691,z,.052,.011,.049)
+    box(p,rubber,0,.698,z,.026,.009,.035)
    }
   }
   for(let j=0;j<3;j++){
    const z=-.43-.38*j
-   pipe(p,rubber,[[x,.32,z],[x*.89,.562,z],[x*.47,.652,z],[0,.655,z]],.022)
+   pipe(p,rubber,[[x,.32,z],[x*.89,.575,z],[x*.65,.643,z],[x*.42,.659,z],[0,.666,z]],.016)
    box(p,0x9c8b66,x*.86,.566,z,.037,.042,.058)
   }
  }
  pole(p,oak,[-.324,.403,-1.984],[.324,.403,-1.984],.032)
- pipe(p,rubber,[[-.324,.99,-.06],[-.302,1.13,-.06],[0,1.164,-.076],[.302,1.13,-.06],[.324,.99,-.06]],.037)
+ pipe(p,rubber,[[-.324,.99,-.06],[-.302,1.13,-.06],[0,1.164,-.076],[.302,1.13,-.06],[.324,.99,-.06]],.033)
  pole(p,0xa74820,[-.27,.644,-.402],[.27,.644,-.402], .071)
  for(const x of [-.19,.19])pole(p,rubber,[x-.022,.644,-.402],[x+.022,.644,-.402],.074)
  bake(p)
@@ -69,13 +72,13 @@ function musher(ride){
  bake(ride)
  const body=group(ride,0,.867,.45)
  const jacket=new T.LatheGeometry([
-  [.217,-.14],[.257,-.119],[.236,-.06],[.224,.023],[.195,.065],[.212,.142],[.219,.242],
+  [.217,-.136],[.257,-.119],[.236,-.06],[.234,.023],[.195,.065],[.212,.142],[.219,.242],
   [.251,.34],[.279,.396],[.269,.46],[.225,.517],[.167,.56],[.128,.583]
  ].map(([x,y])=>new T.Vector2(x,y)),42)
  const jp=jacket.attributes.position
  for(let i=0;i<jp.count;i++){
   const y=jp.getY(i),z=jp.getZ(i),x=jp.getX(i)
-  jp.setXYZ(i,x+Math.sin(y*42+z*30)*.007,y+Math.sin(x*27+z*11)*.009,z*.72-y*.192)
+  jp.setXYZ(i,x+Math.sin(y*42+z*30)*.012,y+Math.sin(x*27+z*11)*.017,z*.72-y*.192)
  }
  jacket.computeVertexNormals()
  part(body,jacket,red)
@@ -114,13 +117,13 @@ function musher(ride){
  }
  box(hood,rubber,0,.151,-.139,.144,.082,.092)
  oval(hood,new T.MeshBasicMaterial({color:0xfff9d0}),0,.15,-.197,.036,.034,.014)
- glow(hood,0xfff5d9,0,.15,-.22,1.28,.62)
+ const beam=glow(hood,0xfff5d9,0,.15,-.22,1.28,.62)
  for(const part of body.children){
   if(!part.isMesh||part.material.color.r<.24)continue
   const points=part.geometry.attributes.position
   for(let i=0;i<points.count;i++){
    const y=points.getY(i)+part.position.y,x=points.getX(i)
-   const ridge=Math.sin(54*y+6*Math.sin(5*x))*.007+Math.sin(72*y-13*x)*.004
+   const ridge=Math.sin(54*y+6*Math.sin(5*x))*.014+Math.sin(72*y-13*x)*.008
    points.setZ(i,points.getZ(i)+ridge)
   }
   part.geometry.computeVertexNormals()
@@ -134,13 +137,14 @@ function musher(ride){
   bake(hand)
   const arm=group(ride,k*.219,1.15,-.02)
   pipe(arm,red,[[0,0,0],[k*.084,.041,.184],[k*.084,.079,.29],[k*.049,.181,.335]],.092)
-  oval(arm,red,k*.039,.194,.355,.09,.146,.108)
+  oval(arm,red,k*.039,.174,.333,.085,.127,.092)
   pole(arm,rubber,[0,0,.023],[k*.036,.025,.112],.083,.097)
   pole(arm,0xc4c1ad,[k*.086,.065,.265],[k*.091,.069,.292],.102)
   bake(arm);arms.push(arm)
  }
- return (s,tilt)=>{
-  body.rotation.z=-tilt*.26;body.rotation.x=-.14-.074*tilt**2+.027*Math.sin(s.clock*8)
+ return (s,tilt,handle)=>{
+  beam.visible=!handle
+  body.rotation.z=-tilt*.26+.023*Math.sin(s.clock*5.6);body.rotation.x=-.201-.074*tilt**2+.027*Math.sin(s.clock*8)
   hood.rotation.y=-.19*s.steer
   for(const arm of arms)arm.rotation.y=tilt*.28
  }
@@ -149,7 +153,7 @@ export function sled(scene){
  const track=group(scene),craft=group(track),ride=group(track)
  basket(craft)
  const lean=musher(ride)
- return s=>{
+ return (s,handle)=>{
   const {x,d}=s.at(0),roll=smoothstep(0,.68,s.crash),k=s.side||1,u=smoothstep(.12,1.39,s.crash)
   track.position.set(x,ground(x,d),-d)
   track.rotation.order='YXZ'
@@ -159,6 +163,7 @@ export function sled(scene){
   ride.rotation.z=-k*u*4.8
   ride.rotation.x=u*.85
   ride.position.set(k*1.82*u,u*.37+1.04*Math.sin(Math.PI*u),u*1.09)
-  lean(s,s.steer)
+  ride.visible=!handle||!!s.crash
+  lean(s,s.steer,handle)
  }
 }

@@ -65,16 +65,16 @@ vec3 polar(vec3 ray){
   vec2 a=normalize(dir+vec2(.34*h+.08*sin(3.*h+t),.12*h))*(1.93+.39*k)+vec2(8.*k,t*.23);
   float loop=sin(3.6*a.x+.24*t+1.85*sin(a.x*1.9-k+t*.12));
   float warp=f(a*1.8+2.6*f(a*1.3+t*.25));
-  float floorH=.172+.129*k+.129*sin(3.35*dir.x+.37*t+k*3.55)+.13*(warp-.46)+.069*loop;
+  float floorH=.172+.129*k+.129*sin(3.35*dir.x+.37*t+k*3.55)+.125*(warp-.46)+.069*loop;
   float beam=f(a*55.+warp*3.8+vec2(.8*t,.3*t));
   float curtain=.045+1.17*smoothstep(.28,.8,f(a*1.1+.32*t));
   float height=h-floorH;
   float v=height/(.10+.175*warp);
   float core=exp(-max(v,0.)*1.88)*smoothstep(-.065,.033,height);
   float veil=exp(-abs(v)*1.4);
-  float strands=.36+.61*beam*beam+.025*nn(a*173.+t);
+  float strands=.36+.46*beam*beam+.025*nn(a*173.+t);
   vec3 light=mix(vec3(.06,1.,.41),vec3(.023,.42,.33),smoothstep(.035,.245,height));
-  glow+=curtain*(light*(.54*core*strands+.072*veil)+vec3(.86,.029,.295)*exp(-abs(height+.028)*83.)*(.046+.16*beam)+vec3(.071,.009,.068)*exp(-abs(height-.24)*5.));
+  glow+=curtain*(light*(.54*core*strands+.072*veil)+vec3(.86,.029,.295)*exp(-abs(height+.028)*83.)*(.065+.19*beam)+vec3(.071,.009,.068)*exp(-abs(height-.24)*5.));
  }
  return sky+glow*smoothstep(.022,.145,h)*(1.-smoothstep(.65,1.,h));
 }
@@ -160,7 +160,7 @@ export function winter(scene){
   moon.target.position.set(x,y,-d-5);moon.position.copy(moon.target.position).add(new T.Vector3(-27,26,21))
   const lead=s.at(7.5)
   head.position.set(x,y+1.68,-d-.19);head.target.position.set(lead.x,base(lead.d)+.21,-lead.d-1)
-  head.intensity=32*(s.crash?.23:1)
+  head.intensity=24*(s.crash?.23:1)
   uniforms.winterTime.value=s.clock
  }
 }

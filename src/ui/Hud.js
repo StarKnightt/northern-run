@@ -2,7 +2,7 @@ import {bus} from '../core/EventBus.js'
 import {LENGTH} from '../core/Constants.js'
 import './hud.css'
 
-const fmt=t=>Math.floor(t/60)+':'+(t%60).toFixed(2).padStart(5,'0')
+const fmt=t=>{const cs=Math.round(100*t);return Math.floor(cs/6000)+':'+((cs%6000)/100).toFixed(2).padStart(5,'0')}
 export function hud(game,visible){
  if(!visible)return ()=>{}
  const wrap=document.createElement('main')

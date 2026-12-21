@@ -66,3 +66,20 @@ checks/round-4/ contains the six views and gait strip. A continuous surface now 
 3. Musher stance, rounded joints, smooth fabric and plastic cargo hardware.
 
 Minor issues remain in nearby foliage, lake cracks and tracks, auroral rays and window variation. One round remains. Keyboard simulation completed in 87.67 seconds. Opening trail assistance increased the time before a hands-off fall from 1.37 seconds to 8.15 seconds. Dev build runs and the film has not been rendered.
+
+## Round 5
+
+The visual loop stopped at the five-round limit. The independent critic still reports 3 MAJOR issues, so the photographic end state has not been achieved. The last set is in checks/round-5/.
+
+- Dog face, coat and harness. The eye and mouth look artificial, streaks show in the near coat and the red strap looks cut off at the shoulder.
+- Gait. Flat paws, crowded foreleg recovery in stride frames 7–10 and rear paws that seem suspended in the handlebar shot. The two leaders do have separate strides.
+- Rider. The musher still looks stiff through the shoulders, jacket and legs. The cargo improved.
+
+The four minor issues were repeated spruce clumps, thin ice fractures and broken runner marks, parallel aurora rays, and even lighting on the cabin. No sixth art pass. Verify the final build and finish the gated recording workflow. Six tests and a browser drive of the sub-path build passed. The Vite live reload interrupted an initial software world-check. A repeat on the built files with hardware Chromium passed.
+
+## Build and capture handoff
+
+- npm run build completed. dist/ was tested below /northern-run/ with no page or console errors. PROMPT.md and GOAL.md have identical hashes.
+- All six tests passed. The browser verified speed control, both cameras, falling, checkpoint recovery, restart, a digital 87.67 s finish and best-time persistence. The clean bot time was 66.84 s.
+- The 1920 × 1080 world-taste check on the RTX 4060 reported 95 FPS, p95 frame time 15 ms and zero automated must-fix items. A separate run sampled 92.6 FPS in chase, 93.8 on ice, 101.7 at the handlebar and 98.4 at the cabin. See checks/round-5/report.md and contact-sheet.png. The automated flags for brightness, saturation and contrast include comparisons to daylight photographs. The chase shadows in particular are dark.
+- The film timeline preflight passed with 3,360 frames at 60 FPS, or 56 seconds. No final frames have been rendered. GO.txt was absent on the last check. To resume after interruption, check for an existing media/northern-run.mp4 or running capture first. If needed, run npm run build and npm run film -- --wait in F:\snow-run. The renderer checks the gate every 120 seconds, renders at 3840 × 2160 and writes the verified 1080p60 file to media/.

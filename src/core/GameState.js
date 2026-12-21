@@ -12,6 +12,7 @@ export class Run{
  place(d){
   this.d=d
   this.spawn=d
+  this.side=0
   this.offset=this.steer=this.v=this.stress=this.crash=0
   this.speed=CRUISE
   this.distance=d
@@ -51,7 +52,7 @@ export class Run{
   const rate=Math.sqrt(Math.max(1,this.speed**2-this.v**2))
   this.d+=rate*dt
   this.leadX+=this.v*dt
-  this.distance+=this.speed*dt
+  this.distance+=this.speed*dt/clamp((this.speed-1)/4,.56,1)
   this.offset=this.leadX-center(this.d+LEAD)
   const p={x:this.leadX,d:this.d+LEAD,s:this.distance+LEAD}
   if(p.d-this.trail[1].d>.12){this.trail.pop();this.trail.unshift(p)}
