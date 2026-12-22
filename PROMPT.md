@@ -1,3 +1,5 @@
+Before you start: install the skill this prompt uses with `npx -y skills add StarKnightt/world-taste -y`, then read its SKILL.md and follow it.
+
 ﻿# Northern Run — goal
 
 Build a photoreal, playable browser game in three.js: you drive a husky dog sled across a frozen wilderness at night under a living aurora, from the edge of a spruce forest, over a frozen lake, to a small log cabin with warm lit windows.
